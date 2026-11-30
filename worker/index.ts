@@ -836,6 +836,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    if (url.pathname === '/expo-playground' || url.pathname.startsWith('/expo-playground/')) {
+      const rest = url.pathname.slice('/expo-playground'.length) || '/';
+      return Response.redirect(`https://expo-playground.ivanovishado.dev${rest}${url.search}`, 301);
+    }
+
     // Redirect bare apex domain to canonical www host.
     if (url.hostname === 'ivanovishado.dev') {
       return Response.redirect(`https://www.ivanovishado.dev${url.pathname}${url.search}`, 301);

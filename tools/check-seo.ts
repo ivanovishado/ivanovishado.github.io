@@ -252,6 +252,17 @@ assert.equal(md404.status, 404);
 assert(md404.headers.get('Content-Type')?.startsWith('text/markdown'));
 assert((await md404.text()).includes('/llms.txt'));
 
+for (const [reqUrl, expectedLocation] of [
+  [`${origin}/expo-playground`, 'https://expo-playground.ivanovishado.dev/'],
+  [`${origin}/expo-playground/`, 'https://expo-playground.ivanovishado.dev/'],
+  [`${origin}/expo-playground/en/concepts/onPress?ref=bing`, 'https://expo-playground.ivanovishado.dev/en/concepts/onPress?ref=bing'],
+  ['https://ivanovishado.dev/expo-playground/es/concepts/props', 'https://expo-playground.ivanovishado.dev/es/concepts/props'],
+] as const) {
+  const redirectRes = await worker.fetch(new Request(reqUrl), env);
+  assert.equal(redirectRes.status, 301, `${reqUrl} should 301 redirect`);
+  assert.equal(redirectRes.headers.get('Location'), expectedLocation);
+}
+
 const mcpInit = await worker.fetch(
   new Request(`${origin}/mcp`, {
     method: 'POST',
