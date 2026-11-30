@@ -85,7 +85,6 @@ assert(read('index.html').includes('rel="ard"'), 'Home missing rel="ard" discove
 assert(read('index.html').includes('href="/resume/"'), 'Home / footer missing /resume/ link');
 assert(read('index.html').includes('https://talks.ivanovishado.dev/s/compound-engineering-posadev'), 'Home missing flagship Compound Engineering talk link');
 assert(read('index.html').includes('https://talks.ivanovishado.dev/s/antigravity-tips-tricks'), 'Home missing Google Antigravity talk link');
-assert(read('index.html').includes('https://talks.ivanovishado.dev/s/streamlit-workshop'), 'Home missing Streamlit workshop link');
 
 // Verify /privacy/ trust anchor (>500 chars visible text, in sitemap & footer).
 const privacyHtml = read('privacy/index.html');

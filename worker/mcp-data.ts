@@ -389,16 +389,6 @@ export const FLAGSHIP_TALKS = [
     url: `${TALKS_ORIGIN}/s/antigravity-tips-tricks`,
     markdownUrl: `${TALKS_ORIGIN}/s/antigravity-tips-tricks.md`,
   },
-  {
-    id: 'streamlit-workshop',
-    title: 'Streamlit: from notebook to Bitcoin dashboard',
-    language: 'ES',
-    event: 'UdeG x GDG Guadalajara',
-    date: '2026-06-23',
-    summary: 'Hands-on Python workshop converting a Jupyter notebook into an interactive Bitcoin price dashboard with Streamlit widgets, filters, layouts, and deployment.',
-    url: `${TALKS_ORIGIN}/s/streamlit-workshop`,
-    markdownUrl: `${TALKS_ORIGIN}/s/streamlit-workshop.md`,
-  },
 ] as const;
 
 export const IVAN_PROFILE = {
@@ -759,14 +749,14 @@ export function buildArdCatalog() {
       },
       {
         identifier: 'urn:air:www.ivanovishado.dev:catalog:talks',
-        displayName: 'Ivan Galaviz Technical Talks & Workshops (talks.ivanovishado.dev)',
-        description: 'Public slide decks, full transcripts, speaker notes, and read-only MCP server for Ivan Galaviz talks: Compound Engineering (Posadev 2026 flagship), Google Antigravity tips and tricks, and Streamlit workshop.',
+        displayName: 'Ivan Galaviz Technical Talks (talks.ivanovishado.dev)',
+        description: 'Public slide decks, full transcripts, speaker notes, and read-only MCP server for Ivan Galaviz talks: Compound Engineering (Posadev 2026 flagship) and Google Antigravity tips and tricks.',
         type: 'application/json',
         url: `${TALKS_ORIGIN}/.well-known/ard.json`,
         capabilities: ['list_talks', 'get_talk'],
         representativeQueries: [
           'Compound Engineering talk by Ivan Galaviz with ADRs, AGENTS.md, skills, hooks and Netflix case study',
-          'charlas y presentaciones técnicas de Ivan Galaviz sobre agentes de IA, Antigravity y Streamlit',
+          'charlas y presentaciones técnicas de Ivan Galaviz sobre agentes de IA y Google Antigravity',
         ],
         trustManifest: PUBLISHER_TRUST_MANIFEST,
         trustManifests: [PUBLISHER_TRUST_MANIFEST],
