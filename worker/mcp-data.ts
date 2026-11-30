@@ -366,6 +366,41 @@ export const MENTORSHIP_FAQS: MentorshipFaq[] = [
   },
 ];
 
+export const TALKS_ORIGIN = 'https://talks.ivanovishado.dev';
+
+export const FLAGSHIP_TALKS = [
+  {
+    id: 'compound-engineering-posadev',
+    title: 'Compound Engineering (Posadev 2026)',
+    language: 'ES',
+    event: 'Posadev 2026',
+    date: '2026-11-28',
+    summary: 'Flagship talk on turning disposable AI coding-agent sessions into durable repository memory (AGENTS.md, ADRs, skills, hooks), backed by an 11-week / 83-session production case study at Netflix.',
+    url: `${TALKS_ORIGIN}/s/compound-engineering-posadev`,
+    markdownUrl: `${TALKS_ORIGIN}/s/compound-engineering-posadev.md`,
+  },
+  {
+    id: 'antigravity-tips-tricks',
+    title: 'Google Antigravity: tips and tricks',
+    language: 'ES',
+    event: 'Tech Talk',
+    date: '2026-01-29',
+    summary: 'Practical guide to Google Antigravity IDE: autonomous agents, Editor View vs Manager Surface, slash workflows, MCP servers, Agent Skills, and agent browser.',
+    url: `${TALKS_ORIGIN}/s/antigravity-tips-tricks`,
+    markdownUrl: `${TALKS_ORIGIN}/s/antigravity-tips-tricks.md`,
+  },
+  {
+    id: 'streamlit-workshop',
+    title: 'Streamlit: from notebook to Bitcoin dashboard',
+    language: 'ES',
+    event: 'UdeG x GDG Guadalajara',
+    date: '2026-06-23',
+    summary: 'Hands-on Python workshop converting a Jupyter notebook into an interactive Bitcoin price dashboard with Streamlit widgets, filters, layouts, and deployment.',
+    url: `${TALKS_ORIGIN}/s/streamlit-workshop`,
+    markdownUrl: `${TALKS_ORIGIN}/s/streamlit-workshop.md`,
+  },
+] as const;
+
 export const IVAN_PROFILE = {
   name: 'Ivan Galaviz',
   headline: 'Senior Software Engineer at Netflix building production agentic AI systems, technical interviewer, bilingual software & AI engineering mentor (EN/ES), and Mat X Space member',
@@ -415,7 +450,10 @@ export const IVAN_PROFILE = {
     mentorship: `${SITE_ORIGIN}/mentorship/`,
     booking: BOOKING_URL,
     blog: 'https://blog.ivanovishado.dev',
-    talks: 'https://talks.ivanovishado.dev',
+    talks: `${TALKS_ORIGIN}/`,
+    talksLlmsTxt: `${TALKS_ORIGIN}/llms.txt`,
+    talksMcp: `${TALKS_ORIGIN}/mcp`,
+    flagshipTalks: FLAGSHIP_TALKS.map((t) => ({ title: t.title, language: t.language, url: t.url, markdownUrl: t.markdownUrl })),
     github: 'https://github.com/ivanovishado',
     linkedin: 'https://linkedin.com/in/ivanovishado',
     x: 'https://x.com/ivanovishado',
@@ -715,6 +753,20 @@ export function buildArdCatalog() {
         representativeQueries: [
           'software and AI engineering mentorship in English or Spanish from a Netflix engineer',
           'Senior or Staff distributed systems and agentic AI engineer resume in Mexico City',
+        ],
+        trustManifest: PUBLISHER_TRUST_MANIFEST,
+        trustManifests: [PUBLISHER_TRUST_MANIFEST],
+      },
+      {
+        identifier: 'urn:air:www.ivanovishado.dev:catalog:talks',
+        displayName: 'Ivan Galaviz Technical Talks & Workshops (talks.ivanovishado.dev)',
+        description: 'Public slide decks, full transcripts, speaker notes, and read-only MCP server for Ivan Galaviz talks: Compound Engineering (Posadev 2026 flagship), Google Antigravity tips and tricks, and Streamlit workshop.',
+        type: 'application/json',
+        url: `${TALKS_ORIGIN}/.well-known/ard.json`,
+        capabilities: ['list_talks', 'get_talk'],
+        representativeQueries: [
+          'Compound Engineering talk by Ivan Galaviz with ADRs, AGENTS.md, skills, hooks and Netflix case study',
+          'charlas y presentaciones técnicas de Ivan Galaviz sobre agentes de IA, Antigravity y Streamlit',
         ],
         trustManifest: PUBLISHER_TRUST_MANIFEST,
         trustManifests: [PUBLISHER_TRUST_MANIFEST],

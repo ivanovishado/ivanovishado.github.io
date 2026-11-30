@@ -83,6 +83,9 @@ assert(read('robots.txt').includes(`Sitemap: ${origin}/sitemap.xml`));
 assert(read('robots.txt').includes(`Agentmap: ${origin}/.well-known/ard.json`), 'robots.txt missing Agentmap directive');
 assert(read('index.html').includes('rel="ard"'), 'Home missing rel="ard" discovery link');
 assert(read('index.html').includes('href="/resume/"'), 'Home / footer missing /resume/ link');
+assert(read('index.html').includes('https://talks.ivanovishado.dev/s/compound-engineering-posadev'), 'Home missing flagship Compound Engineering talk link');
+assert(read('index.html').includes('https://talks.ivanovishado.dev/s/antigravity-tips-tricks'), 'Home missing Google Antigravity talk link');
+assert(read('index.html').includes('https://talks.ivanovishado.dev/s/streamlit-workshop'), 'Home missing Streamlit workshop link');
 
 // Verify /privacy/ trust anchor (>500 chars visible text, in sitemap & footer).
 const privacyHtml = read('privacy/index.html');
@@ -122,6 +125,9 @@ assert(read('llms-full.txt').includes('https://cal.com/ivan-galaviz-qtcayv/mento
 assert(read('llms-full.txt').includes(`${origin}/resume/`), 'llms-full.txt missing /resume/ content');
 assert(read('sitemap.md').includes(`${origin}/mentorship/`), 'sitemap.md missing mentorship link');
 assert(read('sitemap.md').includes(`${origin}/resume/`), 'sitemap.md missing resume link');
+assert(llms.includes('https://talks.ivanovishado.dev/s/compound-engineering-posadev'), 'llms.txt missing Posadev talk link');
+assert(read('llms-full.txt').includes('https://talks.ivanovishado.dev/s/compound-engineering-posadev'), 'llms-full.txt missing Posadev talk link');
+assert(read('sitemap.md').includes('https://talks.ivanovishado.dev/s/compound-engineering-posadev'), 'sitemap.md missing Posadev talk link');
 
 for (const manifest of [
   '.well-known/mcp/server-card.json',
