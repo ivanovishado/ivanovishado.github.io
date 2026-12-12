@@ -106,8 +106,8 @@ ${games}
 
 const homeMd =
   frontmatter({
-    title: 'Ivan Galaviz | Senior Software Engineer at Netflix',
-    description: 'Ivan Galaviz builds production agentic workflows at Netflix, mentors software and AI engineers 1-on-1 in English and Spanish, and helped send an experiment to the ISS.',
+    title: 'Ivan Galaviz | Senior Software Engineer at Netflix and AI mentor',
+    description: 'Ivan Galaviz builds AI workflows at Netflix and mentors engineers in English and Spanish. Explore his engineering projects, technical talks and work in space.',
     canonical: `${SITE_ORIGIN}/`,
     language: 'en, es',
   }) +

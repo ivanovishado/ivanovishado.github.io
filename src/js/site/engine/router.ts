@@ -31,11 +31,13 @@ function routable(a: HTMLAnchorElement) {
 
 function swap(doc: Document) {
   document.title = doc.title;
-  for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:url"]', 'meta[property="og:title"]']) {
-    const next = doc.head.querySelector(sel);
-    const cur = document.head.querySelector(sel);
-    if (next && cur) cur.replaceWith(document.importNode(next, true));
-  }
+  const metadata = [
+    'meta[name="description"]', 'meta[name="robots"]', 'meta[property^="og:"]',
+    'meta[name^="twitter:"]', 'link[rel="canonical"]', 'link[rel="alternate"]',
+    'script[type="application/ld+json"]',
+  ].join(',');
+  document.head.querySelectorAll(metadata).forEach((node) => node.remove());
+  doc.head.querySelectorAll(metadata).forEach((node) => document.head.append(document.importNode(node, true)));
   const main = document.getElementById('main');
   const next = doc.getElementById('main');
   if (main && next) main.replaceWith(document.importNode(next, true));

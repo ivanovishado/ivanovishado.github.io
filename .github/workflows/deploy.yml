@@ -36,6 +36,8 @@ jobs:
         run: bun run build
       - name: Verify SEO and agentic outputs
         run: bun run tools/check-seo.ts
+      - name: Verify rendered metadata and navigation
+        run: bun run tools/check-rendered.mjs
       - name: Deploy production to Cloudflare Workers
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
