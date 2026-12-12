@@ -832,13 +832,30 @@ async function serveMarkdown(env: Env, origin: string, mdAssetPath: string, stat
   return new Response(isHead ? null : text, { status, headers });
 }
 
+// Published Expo tutorial slugs. Other portfolio queries must stay on this site.
+const expoConcepts = new Set([
+  'component-function', 'export-default', 'flexbox', 'image', 'import', 'inline-styles',
+  'jsx', 'onChangeText', 'onPress', 'programming-basics', 'props', 'scrollview',
+  'stylesheet', 'text', 'touchable', 'useEffect', 'useState', 'view',
+]);
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === '/expo-playground' || url.pathname.startsWith('/expo-playground/')) {
-      const rest = url.pathname.slice('/expo-playground'.length) || '/';
-      return Response.redirect(`https://expo-playground.ivanovishado.dev${rest}${url.search}`, 301);
+    const expoOrigin = 'https://expo-playground.ivanovishado.dev';
+    const legacyExpo = url.pathname === '/expo-playground' || url.pathname.startsWith('/expo-playground/');
+    const path = legacyExpo ? url.pathname.slice('/expo-playground'.length) || '/' : url.pathname;
+    const tutorial = path.match(/^\/(en|es)\/concepts(?:\/([^/]+))?\/?$/);
+    const concept = path === '/' ? url.searchParams.get('concept') : tutorial?.[2];
+    const slug = concept === 'inline-style' ? 'inline-styles' : concept;
+    if ((slug && expoConcepts.has(slug)) || (tutorial && !slug)) {
+      url.searchParams.delete('concept');
+      const locale = tutorial?.[1] ?? 'en';
+      return Response.redirect(`${expoOrigin}/${locale}/concepts${slug ? '/' + slug : ''}${url.search}`, 301);
+    }
+    if (legacyExpo) {
+      return Response.redirect(`${expoOrigin}${path}${url.search}`, 301);
     }
 
     // Redirect bare apex domain to canonical www host.

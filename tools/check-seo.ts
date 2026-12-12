@@ -253,6 +253,11 @@ assert(md404.headers.get('Content-Type')?.startsWith('text/markdown'));
 assert((await md404.text()).includes('/llms.txt'));
 
 for (const [reqUrl, expectedLocation] of [
+  [`${origin}/?concept=useState&ref=old`, 'https://expo-playground.ivanovishado.dev/en/concepts/useState?ref=old'],
+  [`${origin}/expo-playground/?concept=props`, 'https://expo-playground.ivanovishado.dev/en/concepts/props'],
+  [`${origin}/es/concepts/`, 'https://expo-playground.ivanovishado.dev/es/concepts'],
+  [`${origin}/en/concepts/import`, 'https://expo-playground.ivanovishado.dev/en/concepts/import'],
+  [`${origin}/expo-playground/es/concepts/inline-style`, 'https://expo-playground.ivanovishado.dev/es/concepts/inline-styles'],
   [`${origin}/expo-playground`, 'https://expo-playground.ivanovishado.dev/'],
   [`${origin}/expo-playground/`, 'https://expo-playground.ivanovishado.dev/'],
   [`${origin}/expo-playground/en/concepts/onPress?ref=bing`, 'https://expo-playground.ivanovishado.dev/en/concepts/onPress?ref=bing'],
@@ -262,6 +267,9 @@ for (const [reqUrl, expectedLocation] of [
   assert.equal(redirectRes.status, 301, `${reqUrl} should 301 redirect`);
   assert.equal(redirectRes.headers.get('Location'), expectedLocation);
 }
+
+assert.equal((await worker.fetch(new Request(`${origin}/?concept=unknown`), env)).status, 200);
+assert.equal((await worker.fetch(new Request(`${origin}/en/concepts/unknown`), env)).status, 404);
 
 const mcpInit = await worker.fetch(
   new Request(`${origin}/mcp`, {
