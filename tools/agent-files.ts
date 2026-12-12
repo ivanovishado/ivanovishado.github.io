@@ -80,7 +80,7 @@ function renderShelfMarkdown(): string {
   const games = (raw.games ?? []).map((g) => `- **${g.title}** by ${g.creator} (${g.year}${g.platform ? `, ${g.platform.toUpperCase()}` : ''})${g.note ? ` - ${g.note}` : ''}`).join('\n');
   return (
     frontmatter({
-      title: 'Shelf | Ivan Galaviz',
+      title: 'Books and video games on my shelf | Ivan Galaviz',
       description: 'The books and physical videogames Ivan Galaviz would pack in a personal preference kit for orbit.',
       canonical: `${SITE_ORIGIN}/shelf/`,
     }) +
@@ -302,7 +302,7 @@ Ofrezco mentoría individual (1 a 1) de ingeniería de software de 45 minutos po
 
 const netflixMd =
   frontmatter({
-    title: 'Agentic workflows for promotional assets | Ivan Galaviz',
+    title: 'Agentic workflows for Netflix promotional assets | Ivan Galaviz',
     description: 'Ivan Galaviz builds agentic workflows on the Netflix systems that carry promotional assets from studios to screens worldwide.',
     canonical: `${SITE_ORIGIN}/work/netflix/`,
   }) +
@@ -403,7 +403,7 @@ At Wizeline Academy I designed courses on chatbot development, taught JavaScript
 
 const trajectoryMd =
   frontmatter({
-    title: 'Trajectory | Ivan Galaviz',
+    title: 'Trajectory: a map of my work and travels | Ivan Galaviz',
     description: 'Every place Ivan Galaviz’s work and trips have reached, from a home station in Mexico City (Guadalajara until late 2026).',
     canonical: `${SITE_ORIGIN}/trajectory/`,
   }) +

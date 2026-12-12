@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Sitemap lastmod uses each page’s Git history.
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
