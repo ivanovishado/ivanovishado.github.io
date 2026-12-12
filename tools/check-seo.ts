@@ -1,4 +1,5 @@
 /* Validate the production HTML, agent discovery files, schema, and Worker behavior after a Vite build. */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -96,6 +97,11 @@ assert(read('index.html').includes('href="/privacy/"'), 'Footer missing /privacy
 // Verify all pages have Markdown alternates and .md mirrors with frontmatter.
 const pagePaths = ['', 'resume/', 'mentorship/', 'work/netflix/', 'work/mcb-1/', 'work/nubank/', 'work/wizeline/', 'trajectory/', 'shelf/', 'privacy/'];
 for (const p of pagePaths) {
+  const sources = [`${p}index.html`];
+  if (p === 'shelf/') sources.push('content/shelf.yaml');
+  const modified = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sources], { encoding: 'utf8' }).slice(0, 10);
+  const entry = sitemap.split(`<loc>${origin}/${p}</loc>`)[1]?.split('</url>')[0];
+  assert(modified && entry?.includes(`<lastmod>${modified}</lastmod>`), `Stale sitemap date for /${p}`);
   assert(read(`${p}index.html`).includes('rel="alternate" type="text/markdown"'), `Missing alternate link on /${p}`);
   const md = read(`${p}index.md`);
   assert(md.startsWith('---\n'), `Missing frontmatter in ${p}index.md`);
